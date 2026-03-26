@@ -1,4 +1,5 @@
 import type { GameState } from '@/store/gameStore';
+import { UserMenu } from '@/components/auth/UserMenu';
 import { NewsTicker } from './NewsTicker';
 import { formatNumber } from '@/lib/formatNumber';
 
@@ -33,6 +34,7 @@ export function GameHeader({ gameState, activeTab, onTabChange }: GameHeaderProp
             </div>
           )}
           <div className="save-indicator">💾 Auto-save on</div>
+          <UserMenu />
         </div>
       </div>
 

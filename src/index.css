@@ -2033,3 +2033,337 @@
   color: var(--muted-foreground);
   cursor: not-allowed;
 }
+
+/* ===================================================
+   AUTH LOADING SCREEN
+   =================================================== */
+
+.auth-loading-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: oklch(0.1 0.02 260);
+}
+
+.auth-loading-spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.auth-loading-icon {
+  font-size: 48px;
+  animation: pulse-glow 1.5s ease-in-out infinite;
+}
+
+.auth-loading-text {
+  font-size: 16px;
+  color: var(--muted-foreground);
+  letter-spacing: 0.08em;
+  font-weight: 500;
+}
+
+/* ===================================================
+   LOGIN PAGE
+   =================================================== */
+
+.login-root {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: oklch(0.08 0.025 260);
+  position: relative;
+  overflow: hidden;
+  padding: 24px;
+}
+
+.login-bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(oklch(0.3 0.04 260 / 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(0.3 0.04 260 / 0.12) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+.login-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+.login-orb-1 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, oklch(0.75 0.18 75 / 0.12), transparent 70%);
+  top: -100px;
+  right: -100px;
+  animation: float-orb 8s ease-in-out infinite;
+}
+
+.login-orb-2 {
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, oklch(0.55 0.2 270 / 0.1), transparent 70%);
+  bottom: -80px;
+  left: -80px;
+  animation: float-orb 10s ease-in-out infinite reverse;
+}
+
+.login-orb-3 {
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(circle, oklch(0.65 0.22 330 / 0.08), transparent 70%);
+  top: 50%;
+  left: 30%;
+  animation: float-orb 12s ease-in-out infinite;
+}
+
+@keyframes float-orb {
+  0%, 100% { transform: translate(0, 0); }
+  33% { transform: translate(15px, -20px); }
+  66% { transform: translate(-10px, 15px); }
+}
+
+.login-container {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.login-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.login-logo {
+  font-size: 52px;
+  filter: drop-shadow(0 0 20px oklch(0.75 0.18 75 / 0.7));
+  animation: pulse-glow 2.5s ease-in-out infinite;
+}
+
+.login-title {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  background: linear-gradient(135deg, oklch(0.85 0.2 75), oklch(0.65 0.22 55));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  margin: 0;
+}
+
+.login-tagline {
+  font-size: 13px;
+  color: var(--muted-foreground);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.login-card {
+  width: 100%;
+  background: oklch(0.13 0.025 260);
+  border: 1px solid oklch(0.25 0.04 260);
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow:
+    0 0 0 1px oklch(0.75 0.18 75 / 0.06),
+    0 20px 60px oklch(0 0 0 / 0.5),
+    0 4px 20px oklch(0 0 0 / 0.3);
+}
+
+.login-card-header {
+  margin-bottom: 20px;
+}
+
+.login-card-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--foreground);
+  margin: 0 0 4px 0;
+}
+
+.login-card-subtitle {
+  font-size: 13px;
+  color: var(--muted-foreground);
+  margin: 0;
+}
+
+.login-features {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 16px;
+}
+
+.login-feature {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted-foreground);
+  opacity: 0.75;
+}
+
+/* ===================================================
+   USER MENU
+   =================================================== */
+
+.user-menu-wrap {
+  position: relative;
+}
+
+.user-menu-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px 5px 5px;
+  background: oklch(0.18 0.03 260);
+  border: 1px solid oklch(0.28 0.04 260);
+  border-radius: 100px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: var(--foreground);
+}
+
+.user-menu-trigger:hover {
+  background: oklch(0.22 0.04 260);
+  border-color: oklch(0.75 0.18 75 / 0.4);
+}
+
+.user-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, oklch(0.75 0.18 75), oklch(0.55 0.2 270));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: oklch(0.1 0.02 260);
+  flex-shrink: 0;
+}
+
+.user-avatar-lg {
+  width: 40px;
+  height: 40px;
+  font-size: 18px;
+}
+
+.user-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--foreground);
+  max-width: 100px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-chevron {
+  font-size: 10px;
+  color: var(--muted-foreground);
+  transition: transform 0.2s ease;
+}
+
+.chevron-open {
+  transform: rotate(180deg);
+}
+
+.user-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 220px;
+  background: oklch(0.15 0.03 260);
+  border: 1px solid oklch(0.28 0.04 260);
+  border-radius: 12px;
+  box-shadow: 0 12px 40px oklch(0 0 0 / 0.5);
+  overflow: hidden;
+  z-index: 1000;
+  animation: dropdown-in 0.15s ease;
+}
+
+@keyframes dropdown-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.user-dropdown-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+}
+
+.user-dropdown-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow: hidden;
+}
+
+.user-dropdown-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-dropdown-email {
+  font-size: 11px;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-dropdown-divider {
+  height: 1px;
+  background: oklch(0.25 0.04 260);
+  margin: 0;
+}
+
+.user-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 14px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  color: var(--foreground);
+  text-align: left;
+}
+
+.user-dropdown-item:hover {
+  background: oklch(0.2 0.04 260);
+}
+
+.user-dropdown-logout {
+  color: oklch(0.65 0.18 25);
+}
+
+.user-dropdown-logout:hover {
+  background: oklch(0.65 0.18 25 / 0.08);
+}
